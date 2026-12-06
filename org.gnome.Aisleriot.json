@@ -1,7 +1,7 @@
 {
     "app-id": "org.gnome.Aisleriot",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "50",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "command": "sol",
     "rename-appdata-file": "sol.metainfo.xml",
@@ -29,9 +29,6 @@
     "modules": [
         {
             "name": "guile",
-            "build-options": {
-                "cflags": "-std=gnu17"
-            },
             "cleanup": [
                 "/bin",
                 "/lib/libguile-3.0.so.1.2.0-gdb.scm"
@@ -39,11 +36,16 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://ftp.gnu.org/gnu/guile/guile-3.0.10.tar.xz",
-                    "sha256": "bd7168517fd526333446d4f7ab816527925634094fbd37322e17e2b8d8e76388"
+                    "url": "https://ftp.gnu.org/gnu/guile/guile-3.0.12.tar.xz",
+                    "sha256": "3054cf7d383eb94c3e197e0cfb1389c3da07d2259a918a4166eb257badba5359",
+                    "x-checker-data": {
+                        "type": "anitya",
+                        "project-id": 1277,
+                        "url-template": "https://ftp.gnu.org/gnu/guile/guile-$version.tar.xz"
+                    }
                 }
             ],
-            "modules":[
+            "modules": [
                 {
                     "name": "gc",
                     "cleanup": [
@@ -53,7 +55,12 @@
                         {
                             "type": "archive",
                             "url": "https://www.hboehm.info/gc/gc_source/gc-8.2.8.tar.gz",
-                            "sha256": "7649020621cb26325e1fb5c8742590d92fb48ce5c259b502faf7d9fb5dabb160"
+                            "sha256": "7649020621cb26325e1fb5c8742590d92fb48ce5c259b502faf7d9fb5dabb160",
+                            "x-checker-data": {
+                                "type": "anitya",
+                                "project-id": 876,
+                                "url-template": "https://www.hboehm.info/gc/gc_source/gc-$version.tar.gz"
+                            }
                         }
                     ],
                     "modules": [
@@ -62,8 +69,13 @@
                             "sources": [
                                 {
                                     "type": "archive",
-                                    "url": "https://github.com/ivmai/libatomic_ops/releases/download/v7.6.16/libatomic_ops-7.6.16.tar.gz",
-                                    "sha256": "b06969a04b2f7f3f3034ff1ee90f11a8f90b5e321fc7091995eb7c24495278aa"
+                                    "url": "https://github.com/ivmai/libatomic_ops/releases/download/v7.10.0/libatomic_ops-7.10.0.tar.gz",
+                                    "sha256": "0db3ebff755db170f65e74a64ec4511812e9ee3185c232eeffeacd274190dfb0",
+                                    "x-checker-data": {
+                                        "type": "anitya",
+                                        "project-id": 1561,
+                                        "url-template": "https://github.com/ivmai/libatomic_ops/releases/download/v$version/libatomic_ops-$version.tar.gz"
+                                    }
                                 }
                             ]
                         }
@@ -86,7 +98,7 @@
                     "sha256": "01e604cd7009a36c0c5f15424a904e46f8362c306ba5f6bc71fac8a5e7463bf0",
                     "x-checker-data": {
                         "type": "gnome",
-                        "is-important": true,
+                        "is-main-source": true,
                         "name": "aisleriot"
                     }
                 },
